@@ -1,0 +1,9 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Werkzeug
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
