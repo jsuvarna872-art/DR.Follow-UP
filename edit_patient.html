@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">Edit Patient: {{ patient.name }}</h2>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('edit_patient', id=patient.id) }}">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Patient ID</label>
+                    <input type="text" class="form-control" value="{{ patient.patient_id }}" disabled>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ patient.name }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Age</label>
+                    <input type="number" class="form-control" name="age" value="{{ patient.age }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Gender</label>
+                    <select class="form-select" name="gender" required>
+                        <option value="Male" {% if patient.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if patient.gender == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if patient.gender == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label">Phone</label>
+                    <input type="text" class="form-control" name="phone" value="{{ patient.phone }}" required>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label">Disease / Diagnosis</label>
+                    <input type="text" class="form-control" name="disease" value="{{ patient.disease }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Diagnosis Date</label>
+                    <input type="date" class="form-control" name="diagnosis_date" value="{{ patient.diagnosis_date.strftime('%Y-%m-%d') }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Follow-Up Date</label>
+                    <input type="date" class="form-control" name="followup_date" value="{{ patient.followup_date.strftime('%Y-%m-%d') }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="Active" {% if patient.status == 'Active' %}selected{% endif %}>Active</option>
+                        <option value="Completed" {% if patient.status == 'Completed' %}selected{% endif %}>Completed</option>
+                        <option value="Lost to Follow-up" {% if patient.status == 'Lost to Follow-up' %}selected{% endif %}>Lost to Follow-up</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Doctor Notes</label>
+                    <textarea class="form-control" name="notes" rows="3">{{ patient.notes }}</textarea>
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary px-4"><i class="fas fa-save"></i> Update Patient</button>
+                    <a href="{{ url_for('patients') }}" class="btn btn-secondary ms-2">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

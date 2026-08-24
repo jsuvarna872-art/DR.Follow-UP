@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">Predict Missed Follow-Ups</h2>
+        <p class="text-muted">Use Machine Learning (Random Forest) to predict if a patient is at risk of missing their next appointment.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="card mb-4">
+            <div class="card-header bg-white fw-bold">
+                Patient Details for Prediction
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('prediction') }}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" name="age" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" name="gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Disease Type</label>
+                            <select class="form-select" name="disease" required>
+                                <option value="Diabetes">Diabetes</option>
+                                <option value="Hypertension">Hypertension</option>
+                                <option value="Asthma">Asthma</option>
+                                <option value="Cardiovascular">Cardiovascular</option>
+                                <option value="Obesity">Obesity</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Previous Follow-Ups</label>
+                            <input type="number" class="form-control" name="previous_followups" value="0" min="0" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Missed Count</label>
+                            <input type="number" class="form-control" name="missed_count" value="0" min="0" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Follow-Up Gap (Days)</label>
+                            <input type="number" class="form-control" name="followup_gap" value="30" min="1" required>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-brain"></i> Predict Risk</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-5">
+        <div class="card bg-light h-100">
+            <div class="card-header fw-bold">Prediction Result</div>
+            <div class="card-body text-center py-5 d-flex flex-column justify-content-center">
+                {% if result %}
+                    {% if result == 'Likely to Miss' %}
+                        <i class="fas fa-exclamation-triangle fa-4x text-danger mb-3"></i>
+                        <h3 class="text-danger fw-bold">{{ result }}</h3>
+                        <p class="fs-5 mt-3">Risk of missing: <strong>{{ risk }}%</strong></p>
+                    {% else %}
+                        <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                        <h3 class="text-success fw-bold">{{ result }}</h3>
+                        <p class="fs-5 mt-3">Risk of missing: <strong>{{ risk }}%</strong></p>
+                    {% endif %}
+                {% else %}
+                    <i class="fas fa-robot fa-4x text-muted mb-3" style="opacity: 0.5;"></i>
+                    <h4 class="text-muted">Awaiting Input</h4>
+                    <p class="text-muted">Enter patient details to see prediction.</p>
+                {% endif %}
+                
+                <hr class="my-4 w-100">
+                <p class="text-muted small mb-0">Model Accuracy: <strong>{{ accuracy }}%</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

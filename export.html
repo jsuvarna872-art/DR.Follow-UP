@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">Export Patient Data</h2>
+        <p class="text-muted">Download patient records as CSV for external analysis or reporting.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-5">
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                        <h5>All Patients</h5>
+                        <p class="text-muted small">Export the complete list of all your registered patients.</p>
+                        <a href="{{ url_for('export_download', type='all') }}" class="btn btn-outline-primary w-100"><i class="fas fa-download"></i> Download CSV</a>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-calendar-day fa-3x text-warning mb-3"></i>
+                        <h5>Due Patients</h5>
+                        <p class="text-muted small">Export only patients who have follow-ups due today or in the future.</p>
+                        <a href="{{ url_for('export_download', type='due') }}" class="btn btn-outline-warning w-100"><i class="fas fa-download"></i> Download CSV</a>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-calendar-times fa-3x text-danger mb-3"></i>
+                        <h5>Missed Follow-Ups</h5>
+                        <p class="text-muted small">Export patients who have missed their scheduled follow-up dates.</p>
+                        <a href="{{ url_for('export_download', type='missed') }}" class="btn btn-outline-danger w-100"><i class="fas fa-download"></i> Download CSV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

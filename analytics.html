@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">Data Analytics</h2>
+        <p class="text-muted">Analyze patient demographics and disease distribution.</p>
+    </div>
+</div>
+
+{% if has_data %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title">Total Patients</h6>
+                <h3 class="fw-bold">{{ metrics.total }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title">Average Age</h6>
+                <h3 class="fw-bold">{{ "%.1f"|format(metrics.avg_age) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <h6 class="card-title">Age Std Dev</h6>
+                <h3 class="fw-bold">{{ "%.1f"|format(metrics.std_age) }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <h6 class="card-title">Most Common Disease</h6>
+                <h3 class="fw-bold">{{ metrics.most_common_disease }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white fw-bold">Disease Distribution</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/disease_dist.png') }}" class="img-fluid" alt="Disease Distribution" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white fw-bold">Age Distribution</div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/age_dist.png') }}" class="img-fluid" alt="Age Distribution" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle me-2"></i> No patient data available to analyze. Please add some patients first.
+</div>
+{% endif %}
+{% endblock %}
