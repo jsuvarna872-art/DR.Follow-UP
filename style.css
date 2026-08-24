@@ -1,0 +1,81 @@
+/* Custom CSS for Doctor Follow-Up Management System */
+:root {
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --success-color: #198754;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #0dcaf0;
+  --light-color: #f8f9fa;
+  --dark-color: #212529;
+  --medical-blue: #005b96;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  color: var(--dark-color);
+}
+
+.navbar {
+  background-color: var(--medical-blue) !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand, .nav-link {
+  color: #fff !important;
+}
+
+.nav-link:hover {
+  color: #d1e7dd !important;
+}
+
+.card {
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.dashboard-card-icon {
+  font-size: 2.5rem;
+  color: var(--medical-blue);
+  opacity: 0.8;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  color: var(--dark-color);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--medical-blue);
+  border-color: var(--medical-blue);
+}
+
+.btn-primary:hover {
+  background-color: #004471;
+  border-color: #004471;
+}
+
+.status-badge {
+  font-size: 0.85em;
+  padding: 0.4em 0.6em;
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 100px auto;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
